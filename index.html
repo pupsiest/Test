@@ -864,6 +864,7 @@ button.bx{cursor:pointer;padding:9px 6px}button.bx:active{transform:scale(.96)}
 #top2 .join,#site{background:#fff1f9 radial-gradient(circle,#fff 5px,transparent 6px) 0 0/40px 40px}
 #top2 .brand .collar{top:.45em;left:.13em;width:.96em;transform:rotate(-12deg)}
 </style>
+<style>.inv{margin:4px 0 10px;font-size:.95rem;text-align:center}.inv a{font-weight:700;text-decoration:underline}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -897,7 +898,7 @@ button.bx{cursor:pointer;padding:9px 6px}button.bx:active{transform:scale(.96)}
     <div class="two"><button class="bx" id="open-auth" type="button">sign up</button><button class="bx" id="open-login" type="button">login</button></div>
     <form class="claim" id="claim" novalidate><div class="handle-row bx"><span>whiny.cc/</span><input id="c-h" maxlength="20" autocomplete="off" placeholder="you" aria-label="Try a handle"></div><button class="bx go" type="submit">claim it</button></form>
     <p class="msg" id="c-msg" aria-live="polite">Try a handle to see if it's free.</p>
-    <div class="stl" id="stl"></div>
+    <p class="inv">need an invite code? <a href="https://discord.gg/8pcMBEMaB" target="_blank" rel="noopener">request to join our discord ♡</a></p><div class="stl" id="stl"></div>
    </div>
   </div><div class="socials" id="socials"></div></div>
  </header>
@@ -1246,7 +1247,7 @@ button.bx{cursor:pointer;padding:9px 6px}button.bx:active{transform:scale(.96)}
   <button type="button" role="tab" id="tab-signup" aria-selected="true">Sign up</button>
   <button type="button" role="tab" id="tab-login" aria-selected="false">Log in</button>
  </div>
- <form id="step-code" novalidate>
+ <form id="step-code" novalidate><p class="inv">need an invite code? <a href="https://discord.gg/8pcMBEMaB" target="_blank" rel="noopener">request to join our discord ♡</a></p>
   <label>Invite code<input id="code" autocomplete="off" placeholder="Enter your invite code"></label>
   <p class="msg" id="code-msg" aria-live="polite">Enter the invite code you were given.</p>
   <button class="pill solid" type="submit">Check code</button>
@@ -2275,7 +2276,7 @@ function openDash(){
 $("logout").onclick=()=>{sb.auth.signOut();ME=null;loadFeatured();exitVisit();$("dash").classList.add("hidden");$("site").classList.remove("hidden");window.scrollTo(0,0);};
 
 /* landing socials */
-$("socials").innerHTML=[["discord","Discord"],["tiktok","TikTok"],["pinterest","Pinterest"]].map(([n,l])=>`<a href="#" aria-label="${l}">${icoHTML(n)}</a>`).join("");probe($("socials"));
+$("socials").innerHTML=[["discord","Discord"],["tiktok","TikTok"],["pinterest","Pinterest"]].map(([n,l])=>`<a href="${n==="discord"?"https://discord.gg/8pcMBEMaB":"#"}" ${n==="discord"?'target="_blank" rel="noopener"':""} aria-label="${l}">${icoHTML(n)}</a>`).join("");probe($("socials"));
 /* featured: most views + likes first */
 const fmt=n=>(n||0).toLocaleString("en-US");
 var FIDX=0,FALL=[],FLAST=0;
